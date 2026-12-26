@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Groundwork Plumbing — White-Glove Plumber for Lake Oswego &amp; West Linn (concept demo)</title>
+<style>
+:root{
+  --bg:#f7f4ee;--card:#fffdf8;--ink:#1b262c;--muted:#5d6c73;--line:#e3dccf;--line2:#d7cfbf;
+  --teal:#0f5e66;--teal2:#14757f;--teal-dark:#0b464c;--copper:#b05a2b;--copper2:#8f4520;
+  --sage:#e9f0e8;--amberbg:#fbf0db;--rose:#f6e3da;--shadow:0 10px 26px rgba(27,38,44,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+h1,h2,h3,.serif{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.03;margin:14px 0 14px}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.12;margin:0 0 8px}
+h3{font-size:19px;margin:0 0 6px}
+.eyebrow{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--copper);font-weight:800;margin:0 0 8px}
+.lead{color:var(--muted);font-size:15.5px;max-width:720px;margin:0 0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+section[id]{scroll-margin-top:86px}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.demo{background:#fff3d6;border-bottom:1px solid #ecd79f;color:#6b4d06;font-size:12.5px;text-align:center;padding:6px 12px}
+.demo b{font-weight:800}
+.topbar{background:var(--teal-dark);color:#d6e8e9;font-size:12.5px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;min-height:34px;gap:10px;flex-wrap:wrap}
+.topbar a{color:#fff;font-weight:700;text-decoration:none}
+header.nav{position:sticky;top:0;z-index:40;background:rgba(247,244,238,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}
+.brand .mark{width:36px;height:36px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:18px}
+.brand .nm{font-family:Georgia,serif;font-size:18px;line-height:1.05}
+.brand .nm small{display:block;font-family:"Inter","Segoe UI",sans-serif;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+nav.links{display:flex;gap:17px;font-size:13.5px;align-items:center}
+nav.links a{text-decoration:none;color:#33454f}
+nav.links a:hover{color:var(--ink)}
+.navcta{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:10px;padding:9px 14px;font-weight:700;font-size:13.5px;text-decoration:none;border:1px solid var(--line2);background:var(--card);color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--teal)}
+.btn.copper{background:var(--copper);border-color:var(--copper);color:#fff}
+.btn.copper:hover{background:var(--copper2);border-color:var(--copper2)}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.big{padding:12px 18px;font-size:14.5px}
+/* hero */
+.hero{padding:46px 0 50px;border-top:none}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:34px;align-items:start}
+.kicker{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;background:var(--sage);border:1px solid #cfe0d0;border-radius:999px;padding:4px 10px}
+.hero h1 em{font-style:normal;color:var(--copper)}
+.lede{color:#33454f;font-size:16px;max-width:620px}
+.ctas{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 18px}
+ul.trust{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13.2px;color:#33454f}
+ul.trust li{display:flex;gap:8px;align-items:flex-start}
+.tick{color:var(--teal);font-weight:900}
+/* triage card */
+.triage{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow)}
+.triage h3{font-size:20px;margin:0 0 2px}
+.triage p.s{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.triage textarea{width:100%;min-height:70px;border:1px solid var(--line2);border-radius:10px;padding:9px 10px;font:inherit;font-size:13.5px;background:#fff;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 8px}
+.chips button{border:1px solid var(--line2);background:#fffef9;border-radius:999px;padding:5px 10px;font-size:12px;cursor:pointer}
+.chips button:hover{border-color:var(--teal);color:var(--teal)}
+#triOut{display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px;font-size:13px}
+#triOut .tt{font-weight:800;margin-bottom:2px}
+#triOut .fee{display:inline-block;margin-top:6px;background:var(--sage);border:1px solid #cfe0d0;border-radius:8px;padding:4px 8px;font-weight:800;font-size:12.5px}
+/* bands */
+.strip{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0}
+.strip .it{padding:16px 14px;border-right:1px solid var(--line)}
+.strip .it:last-child{border-right:none}
+.strip .it b{display:block;font-size:13.5px}
+.strip .it span{font-size:12px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.step .n{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12.5px;margin-bottom:8px}
+.step b{display:block;margin-bottom:3px;font-size:14.5px}
+.step p{margin:0;font-size:12.5px;color:var(--muted)}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.svc .it{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.svc .it b{display:block;font-size:14.5px;margin-bottom:3px}
+.svc .it p{margin:0;font-size:12.5px;color:var(--muted)}
+.svc .it .p{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;color:var(--teal)}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.plan.feat{border-color:var(--teal);box-shadow:var(--shadow)}
+.plan .tag{position:absolute;top:-10px;right:14px;background:var(--teal);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+.plan h3{margin:0 0 2px;font-size:18px}
+.plan .price{font-family:Georgia,serif;font-size:30px;margin:4px 0 2px}
+.plan .price small{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);font-weight:600}
+.plan ul{list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;color:#33454f;display:grid;gap:5px}
+.plan ul li::before{content:"✓ ";color:var(--teal);font-weight:800}
+table.cost{border-collapse:collapse;width:100%;font-size:13px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table.cost th,table.cost td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.cost th{background:#f6f2e8;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+table.cost tr:last-child td{border-bottom:none}
+table.cost td:last-child{font-weight:700;color:var(--teal);white-space:nowrap}
+.areas{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.areas span{border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:5px 11px;font-size:12.5px}
+.rev{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.rev .r{background:var(--card);border:1px dashed var(--line2);border-radius:14px;padding:14px;font-size:12.5px;color:var(--muted)}
+.faq{margin-top:16px;display:grid;gap:8px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+summary{cursor:pointer;font-weight:700;font-size:14px}
+details p{margin:8px 0 0;font-size:13px;color:#33454f}
+.cta{background:var(--teal-dark);color:#e7f1f2;border-radius:18px;padding:26px 24px;display:flex;justify-content:space-between;gap:18px;align-items:center;flex-wrap:wrap;margin-top:26px}
+.cta h2{color:#fff;margin:0 0 4px}
+.cta p{margin:0;font-size:13.5px;color:#bcd6d8;max-width:560px}
+footer{padding:26px 0 90px;color:var(--muted);font-size:12px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--teal-dark);padding:9px 12px;gap:8px}
+.mbar a{flex:1;text-align:center;background:var(--copper);color:#fff;border-radius:10px;padding:10px;text-decoration:none;font-weight:800;font-size:13.5px}
+.mbar a.two{background:#1b6b73}
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:1fr}
+  .strip .wrap{grid-template-columns:repeat(2,1fr)}
+  .strip .it{border-bottom:1px solid var(--line)}
+  .steps,.svc,.plans,.rev{grid-template-columns:1fr 1fr}
+  nav.links{display:none}
+  .mbar{display:flex}
+  footer{padding-bottom:100px}
+}
+@media(max-width:620px){.steps,.svc,.plans,.rev{grid-template-columns:1fr}.ctas .btn{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<div class="demo"><b>CONCEPT DEMO</b> — “Groundwork Plumbing” is a fictional brand for Lake Oswego &amp; West Linn, OR. No real business, no real reviews, prices illustrative. <span>noindex</span></div>
+<div class="topbar"><div class="wrap">
+  <span>Mon–Sat 7am–8pm · 24/7 emergency line for members</span>
+  <span><a href="tel:+15035550164">Call or text (503) 555‑0164</a> · CCB #000000 (placeholder)</span>
+</div></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><span class="mark">G</span><span class="nm">Groundwork<small>Plumbing · Lake Oswego &amp; West Linn</small></span></a>
+  <nav class="links">
+    <a href="#how">How it works</a><a href="#services">Services</a><a href="#plans">Plans</a><a href="#costs">Cost guide</a><a href="#areas">Service area</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="navcta">
+    <a class="btn teal" href="#triage">Book a visit</a>
+    <a class="btn copper" href="tel:+15035550164">(503) 555‑0164</a>
+  </div>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="kicker">White-glove plumbing · Lake Oswego &amp; West Linn</span>
+    <h1>The plumber your<br>neighbors would <em>recommend.</em></h1>
+    <p class="lede">Groundwork is a small, licensed plumbing company for Lake Oswego and West Linn homes: a real person answers, a flat price comes in writing before anyone touches a pipe, and the tech who arrives treats your house like the one next door.</p>
+    <div class="ctas">
+      <a class="btn copper big" href="tel:+15035550164">Call (503) 555‑0164</a>
+      <a class="btn line big" href="#triage">Tell us what’s wrong</a>
+      <a class="btn line big" href="#costs">See cost guide</a>
+    </div>
+    <ul class="trust">
+      <li><span class="tick">✓</span><span><b>Licensed, bonded &amp; insured</b> — CCB licence shown on every quote and invoice.</span></li>
+      <li><span class="tick">✓</span><span><b>Flat price in writing</b> before work starts — no hourly surprises, no “while we’re in there”.</span></li>
+      <li><span class="tick">✓</span><span><b>The same tech</b> from quote to handover — you get their name and photo by text before they arrive.</span></li>
+      <li><span class="tick">✓</span><span><b>Shoe covers, floor mats, clean-up</b> — the house looks like we were never there.</span></li>
+    </ul>
+  </div>
+  <div class="triage" id="triage">
+    <h3>What’s going on?</h3>
+    <p class="s">Type it in your own words — we’ll tell you what it likely is, who you need, and the next step. (Demo answers are illustrative.)</p>
+    <textarea id="triText" placeholder="e.g. No hot water this morning and the tank is 11 years old. What should I do?"></textarea>
+    <div class="chips" id="triChips">
+      <button type="button" data-t="No hot water">No hot water</button>
+      <button type="button" data-t="Water heater leaking">Water heater leaking</button>
+      <button type="button" data-t="Slow drain or clog">Slow drain</button>
+      <button type="button" data-t="Toilet running">Toilet running</button>
+      <button type="button" data-t="Leak under the sink">Leak under sink</button>
+      <button type="button" data-t="Old pipes, thinking about repiping">Repipe question</button>
+    </div>
+    <div id="triOut"></div>
+  </div>
+</div></section>
+
+<div class="strip"><div class="wrap">
+  <div class="it"><b>Same-day service</b><span>Call before 1pm, usually same day</span></div>
+  <div class="it"><b>Flat-rate pricing</b><span>Written before we start</span></div>
+  <div class="it"><b>2-year workmanship</b><span>In writing on every invoice</span></div>
+  <div class="it"><b>Local</b><span>Lake Oswego &amp; West Linn, not a call centre</span></div>
+</div></div>
+
+<section id="how"><div class="wrap">
+  <span class="eyebrow">How it works</span>
+  <h2>Four steps. No surprises.</h2>
+  <p class="lead">The white-glove part isn’t a plate of cookies. It’s doing the boring things right, in the same order, every time.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><b>Call or text</b><p>A real person answers (or texts back within 15 minutes in business hours). Tell us what’s happening.</p></div>
+    <div class="step"><div class="n">2</div><b>Flat price, in writing</b><p>We diagnose, then send a written price with no hourly meter. You say yes before we start — or we leave, no charge.</p></div>
+    <div class="step"><div class="n">3</div><b>The visit</b><p>You get your tech’s name and photo first. Shoe covers, floor mats, and a tidy work area when we leave.</p></div>
+    <div class="step"><div class="n">4</div><b>Walk-through</b><p>We show you what we did, what failed, and what to watch. Photos go on your invoice. 2-year workmanship in writing.</p></div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <span class="eyebrow">What we do</span>
+  <h2>Everything behind the wall.</h2>
+  <p class="lead">Residential plumbing for Lake Oswego &amp; West Linn — including the older homes where the pipes are original and the previous owner’s “fix” needs a second look.</p>
+  <div class="svc">
+    <div class="it"><b>Water heaters</b><p>Repair, tank replacement, tankless conversions — sized to the house, not to the truck.</p><span class="p">from $189 diagnostic · install from $2,450*</span></div>
+    <div class="it"><b>Leaks &amp; slab leaks</b><p>Electronic leak location, slab leak options (repair or reroute), water main issues.</p><span class="p">leak visit from $249*</span></div>
+    <div class="it"><b>Drains &amp; sewer</b><p>Cabling, hydro-jetting, camera inspection, sewer line repair.</p><span class="p">drain clearing from $189*</span></div>
+    <div class="it"><b>Repiping</b><p>Whole-home PEX or copper for 1950s–1970s homes with galvanized or polybutylene lines.</p><span class="p">assessment $0 with repair</span></div>
+    <div class="it"><b>Fixtures &amp; toilets</b><p>Faucets, toilets, disposals, shower valves — installed right, old parts taken away.</p><span class="p">from $145*</span></div>
+    <div class="it"><b>Remodels</b><p>Bath and kitchen rough-in + finish for homeowners and their contractors.</p><span class="p">flat quote after walk-through</span></div>
+  </div>
+  <p class="s" style="font-size:11.5px;color:var(--muted);margin-top:10px">*Illustrative demo prices. Real prices are set after the tech sees the job.</p>
+</div></section>
+
+<section id="plans"><div class="wrap">
+  <span class="eyebrow">The Home Care Plan</span>
+  <h2>The white-glove way: never think about your plumbing again.</h2>
+  <p class="lead">Small monthly plans for homeowners who’d rather prevent the 2am call. (Prices illustrative.)</p>
+  <div class="plans">
+    <div class="plan"><h3>Essential</h3><div class="price">$19<small>/mo</small></div>
+      <ul><li>Annual 22-point plumbing inspection</li><li>10% off any repair</li><li>Priority booking</li><li>No after-hours premium</li></ul></div>
+    <div class="plan feat"><span class="tag">most popular</span><h3>White Glove</h3><div class="price">$39<small>/mo</small></div>
+      <ul><li>Everything in Essential</li><li>Water heater flush included</li><li>18% off repairs</li><li>Same-day priority + after-hours line</li><li>2-year workmanship + 3-year extension</li></ul></div>
+    <div class="plan"><h3>Whole Home</h3><div class="price">$79<small>/mo</small></div>
+      <ul><li>Everything in White Glove</li><li>Two inspections a year</li><li>25% off repairs</li><li>Leak sensors installed &amp; monitored</li><li>Transferable when you sell</li></ul></div>
+  </div>
+</div></section>
+
+<section id="costs"><div class="wrap">
+  <span class="eyebrow">Cost guide</span>
+  <h2>What things usually cost.</h2>
+  <p class="lead">Ballpark ranges from real local jobs — orientation only, not a quote. Your written price is set after the visit. (Illustrative demo data.)</p>
+  <table class="cost"><thead><tr><th>Job</th><th>Typical range</th></tr></thead><tbody>
+    <tr><td>Diagnostic visit (applied to the repair if you proceed)</td><td>$189</td></tr>
+    <tr><td>Faucet replacement (customer-supplied fixture)</td><td>$245–$420</td></tr>
+    <tr><td>Toilet replacement</td><td>$390–$690</td></tr>
+    <tr><td>Drain clearing (main line)</td><td>$189–$450</td></tr>
+    <tr><td>Water heater replacement (50-gal tank)</td><td>$2,450–$3,600</td></tr>
+    <tr><td>Tankless conversion</td><td>$4,200–$6,800</td></tr>
+    <tr><td>Whole-home repipe</td><td>$9,500–$18,000</td></tr>
+    <tr><td>Sewer camera inspection</td><td>$249</td></tr>
+  </tbody></table>
+</div></section>
+
+<section id="areas"><div class="wrap">
+  <span class="eyebrow">Service area</span>
+  <h2>From Lake Oswego to West Linn — and 15 minutes beyond.</h2>
+  <p class="lead">If you’re just outside the list, call anyway — we’ll tell you honestly if we’re the right plumber for you.</p>
+  <div class="areas"><span>Lake Oswego</span><span>West Linn</span><span>Portland</span><span>Tigard</span><span>Tualatin</span><span>Wilsonville</span><span>Oregon City</span><span>Milwaukie</span><span>Gladstone</span><span>Beaverton</span><span>Sherwood</span><span>Hillsboro</span><span>Clackamas</span><span>Happy Valley</span></div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <span class="eyebrow">Reviews</span>
+  <h2>Your reviews live here — not invented ones.</h2>
+  <p class="lead">In the real site build, this block pulls your latest Google reviews verbatim, with reviewer first name, date and star rating, and links to your profile. Nothing is written by us.</p>
+  <div class="rev">
+    <div class="r"><b>[ Real Google review 1 ]</b><br>Pulled verbatim from your Business Profile — reviewer, date, stars.</div>
+    <div class="r"><b>[ Real Google review 2 ]</b><br>Pulled verbatim from your Business Profile — reviewer, date, stars.</div>
+    <div class="r"><b>[ Real Google review 3 ]</b><br>Pulled verbatim from your Business Profile — reviewer, date, stars.</div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <span class="eyebrow">Questions</span>
+  <h2>Before you call.</h2>
+  <div class="faq">
+    <details open><summary>Do you charge for the visit?</summary><p>Yes — a flat $189 diagnostic, and it’s credited to the repair if you go ahead. You get a written price before any work starts.</p></details>
+    <details><summary>Are you licensed, bonded and insured?</summary><p>Yes. Our Oregon CCB licence number is on every quote and invoice (in this demo: placeholder CCB #000000).</p></details>
+    <details><summary>Who actually comes to my house?</summary><p>A Groundwork tech — the same person from quote to handover. You get their name and photo by text before they arrive.</p></details>
+    <details><summary>What if I’m not happy?</summary><p>We make it right under the 2-year workmanship warranty on every invoice, in writing.</p></details>
+    <details><summary>Do you work with insurance or home warranty?</summary><p>We document everything with photos and written scope so you can submit a claim. We don’t chase the insurer for you.</p></details>
+  </div>
+  <div class="cta">
+    <div><h2>Have a plumbing problem right now?</h2><p>Call or text — tell us what’s happening. We’ll tell you what it probably is and what the next step costs.</p></div>
+    <a class="btn copper big" href="tel:+15035550164">Call (503) 555‑0164</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Groundwork Plumbing (concept) · Lake Oswego &amp; West Linn, OR · CCB #000000 · phone (503) 555‑0164 are placeholders.</span>
+  <span>Demo landing page for the White-Glove Brand Kit → <code>company1_white_glove_plumbing/demo/</code></span>
+</div></footer>
+
+<div class="mbar"><a href="tel:+15035550164">Call</a><a class="two" href="sms:+15035550164">Text us</a></div>
+
+<script>
+(function(){
+  var RULES=[
+    {k:['hot water','no hot','heater','tankless'],t:'No hot water / water heater',
+     b:'Most often a failed element, thermostat, gas valve, or a 10+ year old tank at the end of its life. A technician can usually tell you in a 20-minute visit whether it’s a repair or a replace — and what each costs in writing before anything is touched.',
+     f:'Diagnostic $189 · credited to the repair if you proceed',s:'water-heater repair or replacement'},
+    {k:['leak','wet','drip','slab'],t:'Leak / water where it shouldn’t be',
+     b:'Shut the main if it’s actively running. A leak visit finds the source (under-sink, supply line, or slab) and gives you a flat price before any wall or floor is opened.',
+     f:'Leak visit from $249',s:'leak detection & repair'},
+    {k:['drain','slow','clog','sewer','smell'],t:'Drain / sewer',
+     b:'One slow drain is usually a local clog; several slow drains at once points to the main line. We clear it and, if it keeps coming back, run a camera before recommending anything bigger.',
+     f:'Drain clearing from $189 · camera $249',s:'drain cleaning & sewer'},
+    {k:['toilet','running','flush','tap'],t:'Toilet',
+     b:'A running toilet is usually a flapper or fill valve — a $145–$220 repair, not a replacement. If the porcelain is cracked, we quote a new one flat.',
+     f:'from $145',s:'toilet repair or replacement'},
+    {k:['faucet','sink','disposal','shower','tub'],t:'Fixture / faucet',
+     b:'Supply the fixture yourself and most swaps are a couple of hours — flat price, old parts hauled away.',
+     f:'from $245',s:'fixture installation'},
+    {k:['repipe','old pipe','galvan','poly','repip'],t:'Repipe question',
+     b:'Older Lake Oswego and West Linn homes often have galvanized steel (rusting from inside) or polybutylene (known to fail at fittings). A free assessment with the repair gives you a written scope and price for a full repipe — and tells you if you actually need one.',
+     f:'Whole-home repipe $9,500–$18,000',s:'repiping assessment'}
+  ];
+  var out=document.getElementById('triOut'), txt=document.getElementById('triText');
+  function answer(q){
+    q=(q||'').toLowerCase(); if(!q.trim()) return;
+    var r=RULES.find(function(x){return x.k.some(function(k){return q.indexOf(k)>=0;});}) ||
+          {t:'Not sure yet',b:'That’s fine — describe it when you call or text and we’ll ask three questions and tell you who you need. Most jobs get a same-day or next-day slot.',f:'Diagnostic $189',s:'general plumbing'};
+    out.style.display='block';
+    out.innerHTML='<div class="tt">'+r.t+'</div><div>'+r.b+'</div><div class="fee">'+r.f+'</div>'
+      +'<div style="margin-top:8px"><a class="btn teal" href="tel:+15035550164">Call (503) 555‑0164</a> <a class="btn" href="#costs">See cost guide</a></div>'
+      +'<div style="margin-top:6px;font-size:11.5px;color:var(--muted)">Demo answer · speaks to '+r.s+' · not a diagnosis.</div>';
+  }
+  document.getElementById('triChips').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return; txt.value=b.getAttribute('data-t'); answer(txt.value);
+  });
+  txt.addEventListener('change',function(){answer(txt.value);});
+})();
+</script>
+</body>
+</html>

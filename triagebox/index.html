@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TriageBox — the “What’s going on?” box that turns visitors into booked calls</title>
+<style>
+:root{--bg:#f7f4ee;--card:#fffdf8;--ink:#1b262c;--muted:#5d6c73;--line:#e3dccf;--line2:#d7cfbf;--teal:#0f5e66;--teal-dark:#0b464c;--copper:#b05a2b;--copper2:#8f4520;--sage:#e9f0e8;--shadow:0 10px 26px rgba(27,38,44,.08)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.04;margin:10px 0 12px}
+h2{font-size:clamp(24px,3.2vw,34px);margin:0 0 8px;line-height:1.15}
+h3{font-size:18px;margin:0 0 5px}
+.eyebrow{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--copper);font-weight:800;margin:0 0 6px}
+.lead{color:var(--muted);font-size:16px;max-width:660px;margin:0 0 18px}
+section{padding:46px 0;border-top:1px solid var(--line)}
+.top{background:var(--teal-dark);color:#cfe3e4;font-size:12.5px}
+.top .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;min-height:34px;align-items:center}
+.top b{color:#fff}
+header.nav{background:rgba(247,244,238,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+header.nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;text-decoration:none}
+.brand .mark{width:32px;height:32px;border-radius:9px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:Georgia,serif;font-size:16px}
+nav a{text-decoration:none;font-size:13.5px;color:#33454f;margin-left:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13.5px;text-decoration:none;border:1px solid var(--line2);background:var(--card);cursor:pointer}
+.btn.copper{background:var(--copper);border-color:var(--copper);color:#fff}
+.btn.copper:hover{background:var(--copper2)}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.big{padding:12px 18px;font-size:14.5px}
+.hero{padding:44px 0 46px;border-top:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:start}
+.kicker{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:800;background:var(--sage);border:1px solid #cfe0d0;border-radius:999px;padding:4px 10px}
+.hero h1 em{font-style:normal;color:var(--copper)}
+.ctas{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 14px}
+ul.pts{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13.5px;color:#33454f}
+ul.pts li::before{content:"✓ ";color:var(--teal);font-weight:900}
+.demo-note{font-size:12px;color:var(--muted);margin-top:10px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px}
+.card p{margin:0;font-size:13px;color:var(--muted)}
+.card .n{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12.5px;margin-bottom:8px}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
+.plan.feat{border-color:var(--teal);box-shadow:var(--shadow)}
+.plan .tag{position:absolute;top:-10px;right:14px;background:var(--teal);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:3px 9px}
+.plan .amt{font-family:Georgia,serif;font-size:32px;margin:4px 0 0}
+.plan .amt small{font-family:Inter,sans-serif;font-size:12px;color:var(--muted);font-weight:600}
+.plan ul{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;color:#33454f;display:grid;gap:4px}
+.plan ul li::before{content:"· ";color:var(--teal);font-weight:900}
+table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:#f6f2e8;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+code,pre{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace}
+pre{background:#102026;color:#d6e8e9;border-radius:12px;padding:14px;overflow:auto;font-size:12.5px;line-height:1.55}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:8px}
+summary{cursor:pointer;font-weight:700;font-size:14px}
+details p{margin:8px 0 0;font-size:13px;color:#33454f}
+.cta{background:var(--teal-dark);color:#e7f1f2;border-radius:18px;padding:24px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.cta h2{color:#fff;margin:0 0 4px}
+.cta p{margin:0;font-size:13.5px;color:#bcd6d8;max-width:540px}
+footer{padding:24px 0 60px;color:var(--muted);font-size:12px}
+.note{background:#fffef9;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:10px 13px;font-size:12.5px;color:#33454f;margin:12px 0 0}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.three,.price{grid-template-columns:1fr}nav{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span><b>TriageBox</b> — a 30-second “What’s going on?” widget for home-service websites</span><span>Demo page · <span id="topmail">you@your-domain.com</span></span></div></div>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top"><span class="mark">T</span> TriageBox</a>
+  <nav><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#install">Install</a><a href="#faq">FAQ</a></nav>
+  <a class="btn copper" href="#pricing">Start 14-day trial</a>
+</div></header>
+
+<section class="hero" id="top"><div class="wrap">
+  <div>
+    <span class="kicker">For plumbers · HVAC · electricians · home-service sites</span>
+    <h1>Turn “what’s going on?” into a <em>booked call.</em></h1>
+    <p class="lead">A homeowner lands on your site at 8pm with no hot water. Instead of a blank contact form, they get a 30-second box that tells them what it likely is, what it probably costs, and the next step — and <b>you get a text with the lead</b>. One script tag. No app, no chat agent, no new dashboard.</p>
+    <div class="ctas">
+      <a class="btn copper big" href="#pricing">Start the 14-day free trial</a>
+      <a class="btn big" href="#how">See how it works</a>
+    </div>
+    <ul class="pts">
+      <li><b>$49/month</b> per site — less than one service call.</li>
+      <li><b>Installed in 10 minutes</b> — paste one line before <code>&lt;/body&gt;</code>.</li>
+      <li><b>You get the lead by text</b> (or email/webhook) — name, phone, what they said.</li>
+      <li><b>No AI receptionist</b> — no phones, no voice, no monthly minutes. A box that answers the question they already typed.</li>
+    </ul>
+    <p class="demo-note">Try it — this page has the real widget in the box on the right (demo mode: nothing leaves your browser).</p>
+  </div>
+  <div>
+    <div id="tbw-demo"></div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <span class="eyebrow">How it works</span>
+  <h2>It answers the question in the visitor’s head — then hands you the phone.</h2>
+  <div class="three">
+    <div class="card"><div class="n">1</div><h3>Visitor types it</h3><p>“No hot water, tank is 11 years old.” Or taps a chip. No login, no email wall.</p></div>
+    <div class="card"><div class="n">2</div><h3>They get a real answer</h3><p>Your rules — written in your words — say what it likely is, the next step, and your flat-price range. No “we’ll get back to you.”</p></div>
+    <div class="card"><div class="n">3</div><h3>You get the lead</h3><p>Name, phone and what they typed, texted to your phone (or posted to your CRM). Call them before the next shop does.</p></div>
+  </div>
+  <div class="note"><b>Why not an AI receptionist?</b> Those are 143+ vendors (Dec 2026 index), $100–$500/mo, and they all mean phones and voice. TriageBox does one job: turn the visitor who is already on your site into a lead with their problem in their own words — for $49.</div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <span class="eyebrow">Pricing</span>
+  <h2>Less than one service call a month.</h2>
+  <div class="price">
+    <div class="plan"><h3>Starter</h3><div class="amt">$49<small>/mo</small></div>
+      <ul><li>1 website</li><li>Floating or inline widget</li><li>Unlimited triage answers</li><li>Leads by text or email</li><li>14-day free trial</li></ul></div>
+    <div class="plan feat"><span class="tag">most popular</span><h3>Pro</h3><div class="amt">$99<small>/mo</small></div>
+      <ul><li>Up to 3 sites</li><li>Custom rules + your price ranges</li><li>Leads to your CRM via webhook</li><li>Monthly “what people asked” report</li></ul></div>
+    <div class="plan"><h3>Agency</h3><div class="amt">$199<small>/mo</small></div>
+      <ul><li>Up to 10 client sites</li><li>White-label (no TriageBox branding)</li><li>Priority email support</li></ul></div>
+  </div>
+  <p class="demo-note">Prices are the test. Founder plan for the first 10 plumbers: <b>$29/mo for life</b> in exchange for a 20-minute call.</p>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <span class="eyebrow">Install</span>
+  <h2>One line. Ten minutes.</h2>
+  <p class="lead">Paste this before <code>&lt;/body&gt;</code> on any page. It adds the floating “What’s going on?” button; the trial includes us writing your triage rules with you (about 20 minutes on a call).</p>
+<pre><code>&lt;script src="https://your-domain.example/triage-widget.js"
+        data-business="Your Plumbing Co."
+        data-phone="+15035550164"
+        data-webhook="https://your-domain.example/api/lead"
+        data-accent="#0d5c63"&gt;&lt;/script&gt;</code></pre>
+  <p class="demo-note">No webhook yet? Use <code>data-sms="+1…"</code> and the visitor’s own SMS app sends you the lead — zero backend.</p>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <span class="eyebrow">FAQ</span>
+  <h2>The questions you’re asking.</h2>
+  <details open><summary>Will it work on my website?</summary><p>If you can paste one line into your site (or send it to whoever built it), yes. It is plain JavaScript with no dependencies, no jQuery, no cookies.</p></details>
+  <details><summary>What happens to the leads?</summary><p>Whatever you set: a text message to your phone via the webhook (Twilio or your CRM), a plain SMS link if you have no backend, or a post to Zapier/Slack/Google Sheet. The widget itself stores nothing.</p></details>
+  <details><summary>Do I need to write the answers?</summary><p>No — we start from the 6 plumbing rules you can see in the demo and rewrite the wording, prices and services with you in 20 minutes. You approve every word.</p></details>
+  <details><summary>Is this an AI chatbot?</summary><p>No. It’s rules you write. That means it never hallucinates a price, never goes off-script, and never costs per message.</p></details>
+  <details><summary>What if I cancel?</summary><p>Remove the script tag. That’s it.</p></details>
+  <div class="cta">
+    <div><h2>Want it on your site for 14 days, free?</h2><p>Reply to the email you got this link from — or write to <b id="ctamail">you@your-domain.com</b> with your site URL. We’ll set up the trial and write your rules with you.</p></div>
+    <a class="btn copper big" href="mailto:you@your-domain.com?subject=TriageBox%20trial%20%E2%80%94%20my%20site&body=Hi%20%E2%80%94%20I%27d%20like%20to%20try%20TriageBox%20on%20my%20site.%0A%0ASite%3A%20%0APhone%3A%20%0AServices%3A%20">Email to start the trial</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><div class="wrap" style="padding:0">TriageBox (concept test page) · noindex · placeholder contact: <code>you@your-domain.com</code> — swap for your real address before sending traffic.</div></div></footer>
+
+<script src="triage-widget.js" data-mode="inline" data-mount="#tbw-demo" data-business="Groundwork Plumbing" data-phone="+15035550164" data-accent="#0f5e66" data-accent2="#b05a2b" data-demo="1"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>TriageBox — floating-widget embed test</title>
+<style>
+body{margin:0;background:#f7f4ee;color:#1b262c;font-family:"Inter","Segoe UI",system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:760px;margin:0 auto;padding:40px 18px 120px}
+h1{font-family:Georgia,serif;font-weight:600;font-size:36px;line-height:1.1;margin:0 0 12px}
+p{color:#33454f}
+.tag{display:inline-block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#b05a2b;font-weight:800}
+.note{background:#fffef9;border:1px solid #e3dccf;border-left:4px solid #0f5e66;border-radius:10px;padding:10px 13px;font-size:13px;margin-top:20px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <span class="tag">Embed test · fake plumber homepage</span>
+  <h1>Groundwork Plumbing — Lake Oswego &amp; West Linn</h1>
+  <p>This page pretends to be a one-page plumber site and loads the widget the way a real client would: one script tag before <code>&lt;/body&gt;</code>. Click the floating <b>“What’s going on?”</b> button in the bottom-right corner.</p>
+  <p>Old houses, flat pricing, licensed &amp; insured. Nothing else to see here — the page exists to prove the floating install works.</p>
+  <div class="note"><b>Floating mode:</b> bottom-right button opens the panel. <b>Inline mode</b> is what the TriageBox landing page uses (the widget sits in a column on the hero). Demo mode: no lead is sent anywhere.</div>
+</div>
+<script src="triage-widget.js" data-business="Groundwork Plumbing" data-phone="+15035550164" data-accent="#0f5e66" data-accent2="#b05a2b" data-mode="floating"></script>
+</body>
+</html>
