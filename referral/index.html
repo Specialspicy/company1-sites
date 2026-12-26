@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>One vetted local pro — Portland &amp; Vancouver referral test</title>
+<meta name="description" content="Tell us the job once. We match you with one independent, licensed local pro in the Portland–Vancouver metro. Free for homeowners. We are not a contractor.">
+<style>
+:root{--paper:#f7f4ee;--ink:#1b262c;--muted:#5d6c73;--line:#e3dccf;--card:#fffdf8;--accent:#0f5e66;--accent-soft:#e7f0f0;--warn:#8a5a00;--warn-soft:#fdf3e0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+.w{max-width:820px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:var(--card)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;flex-wrap:wrap}
+.brand{font-family:Georgia,serif;font-weight:600;font-size:19px;letter-spacing:.2px}
+.brand small{display:block;font-family:"Inter",sans-serif;font-weight:500;font-size:11.5px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+nav a{color:var(--muted);text-decoration:none;font-size:13.5px;margin-left:16px}
+nav a:hover{color:var(--accent)}
+.hero{padding:44px 0 30px}
+h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(28px,5vw,42px);line-height:1.15;margin:0 0 12px}
+.lede{font-size:16.5px;color:var(--muted);max-width:62ch;margin:0 0 22px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.pills li{background:var(--accent-soft);color:var(--accent);border:1px solid #cfe0e0;border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:600}
+section{padding:30px 0;border-top:1px solid var(--line)}
+h2{font-family:Georgia,serif;font-weight:600;font-size:24px;margin:0 0 6px}
+.sub{color:var(--muted);font-size:14.5px;margin:0 0 18px;max-width:64ch}
+form.req{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:12px}
+.row{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+label{font-size:12.5px;font-weight:600;color:var(--muted);display:block;margin-bottom:4px;letter-spacing:.2px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14.5px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+textarea{min-height:92px;resize:vertical}
+button.cta{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;font-size:15px;cursor:pointer;width:100%}
+button.cta:hover{background:#0c4d54}
+button.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer}
+.out{display:none;background:var(--warn-soft);border:1px solid #ecd9ae;border-radius:12px;padding:14px 16px;font-size:13.5px;color:var(--warn)}
+.out.show{display:block}
+.out b{color:#5f3f00}
+.out a{color:var(--warn)}
+.steps{counter-reset:s;display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 16px 56px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:15px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:13px;display:grid;place-items:center}
+.steps b{display:block;font-size:15px;margin-bottom:2px}
+.steps span{font-size:13.5px;color:var(--muted)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.trade{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px}
+.trade b{display:block;font-size:14.5px;margin-bottom:3px}
+.trade span{font-size:12.5px;color:var(--muted)}
+.trade .tag{display:inline-block;margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border:1px solid #cfe0e0;border-radius:6px;padding:2px 7px}
+.note{background:var(--warn-soft);border:1px solid #ecd9ae;border-radius:14px;padding:16px 18px;font-size:13.5px;color:#6b4a00}
+.note b{color:#5f3f00}
+.legal{font-size:12.5px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+footer{border-top:1px solid var(--line);background:var(--card);padding:22px 0 30px;font-size:12.5px;color:var(--muted)}
+footer .w{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+a{color:var(--accent)}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="w">
+  <div class="brand">One Pro Portland<small>referral test · Portland &amp; Vancouver</small></div>
+  <nav><a href="contractors.html">For contractors</a><a href="README.md">How this works</a></nav>
+</div></header>
+
+<div class="hero"><div class="w">
+  <h1>One vetted local pro.<br>Never five.</h1>
+  <p class="lede">Tell us the job once. If we can make a match, we send your request to <strong>one</strong> independent, licensed local contractor in your area — not a list of strangers with your phone number. Free for homeowners.</p>
+  <ul class="pills">
+    <li>One pro, not five</li><li>Free for homeowners</li><li>Registration &amp; insurance checked</li><li>Portland &amp; Vancouver metro</li><li>Nothing is resold</li>
+  </ul>
+</div></div>
+
+<section id="request"><div class="w">
+  <h2>Request a referral</h2>
+  <p class="sub">Takes about a minute. This is a <strong>test page</strong> — the form opens your email client with the request written out, so nothing is stored on a server. Nothing goes to anyone until you send it.</p>
+
+  <form class="req" id="f" onsubmit="return sendReq(event)">
+    <div class="row">
+      <div><label for="svc">What do you need?</label>
+        <select id="svc">
+          <option>Plumbing</option><option>Electrical</option><option>HVAC / air conditioning</option>
+          <option>Handyman / small repairs</option><option>Appliance repair</option><option>Roofing / gutters</option>
+          <option>Water damage / restoration</option><option>Something else</option>
+        </select></div>
+      <div><label for="zip">ZIP code</label><input id="zip" inputmode="numeric" maxlength="5" placeholder="97035"></div>
+    </div>
+    <div class="row">
+      <div><label for="nm">Your name</label><input id="nm" autocomplete="name" placeholder="First and last"></div>
+      <div><label for="ct">Phone or email</label><input id="ct" placeholder="So the pro can reach you"></div>
+    </div>
+    <div><label for="ds">Describe the job — a sentence is enough</label>
+      <textarea id="ds" placeholder="e.g. Water heater is leaking from the bottom. House is ~12 years old, gas."></textarea></div>
+    <div><label for="ur">How soon?</label>
+      <select id="ur"><option>Emergency — today</option><option>This week</option><option>This month</option><option>Just planning / pricing</option></select></div>
+    <button class="cta" type="submit">Open my request in email</button>
+    <button class="ghost" type="button" onclick="copyReq()">Copy the request instead</button>
+    <div class="out" id="out"></div>
+  </form>
+  <p class="sub" style="margin-top:12px">Prefer to talk? This is a test page, so there's no dispatch line yet — that's deliberately the first thing to measure before building one.</p>
+</div></section>
+
+<section><div class="w">
+  <h2>How it works</h2>
+  <p class="sub">Three steps. No account, no login, no spam list.</p>
+  <ol class="steps">
+    <li><b>Tell us the job.</b><span>What you need, your ZIP, how to reach you. Photos help but aren't required.</span></li>
+    <li><b>We check the provider.</b><span>We ask every contractor for their state registration and insurance information and check it against the public record — Oregon CCB for construction trades, the state plumbing/electrical licences where a trade needs one, Washington L&amp;I where the work is in WA. We re-check periodically and stop sending leads if a registration goes inactive.</span></li>
+    <li><b>One pro reaches out.</b><span>Your request goes to a single matched contractor — and to no one else. You get their name and number at the same moment they get yours.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="w">
+  <h2>What we refer</h2>
+  <p class="sub">All work is performed by independent, licensed local businesses under their own licence, bond and insurance.</p>
+  <div class="grid">
+    <div class="trade"><b>Plumbing</b><span>Leaks, clogs, water heaters, fixtures, repipes.</span><span class="tag">OR: CCB + plumbing licence · WA: L&amp;I plumbing contractor</span></div>
+    <div class="trade"><b>Electrical</b><span>Panels, outlets, lighting, EV chargers.</span><span class="tag">OR: CCB + BCD electrical · WA: L&amp;I electrical</span></div>
+    <div class="trade"><b>HVAC / air conditioning</b><span>Heating, cooling, heat pumps, refrigeration.</span><span class="tag">OR: CCB (HVAC) · WA: L&amp;I HVAC/R specialty</span></div>
+    <div class="trade"><b>Handyman &amp; small repairs</b><span>Punch lists, drywall, doors, fixtures.</span><span class="tag">OR: CCB · WA: L&amp;I handyman</span></div>
+    <div class="trade"><b>Appliance repair</b><span>Washer, dryer, fridge, range, dishwasher.</span><span class="tag">Varies by state</span></div>
+    <div class="trade"><b>Roofing, gutters &amp; exteriors</b><span>Repairs, replacement, seamless gutters, fencing.</span><span class="tag">OR: CCB · WA: L&amp;I roofing</span></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <h2>What we are — and what we are not</h2>
+  <div class="note">
+    <b>We are a referral service. We are not a contractor.</b><br>
+    We do not perform repairs, installation or construction ourselves. We are not licensed, bonded or insured as a contractor. Independent, licensed local businesses perform all work, under their own licence, bond and insurance, and your contract is with them — not with us. We ask providers for their registration and insurance information and check it against public records; we do not guarantee that any provider is licensed, bonded, or insured, and we are not responsible for the quality, timing, or outcome of any work.
+  </div>
+  <p class="sub" style="margin-top:14px">This page is a <strong>demand test</strong>, not a launched business. Before any money changes hands for a match, the legal structure in <a href="README.md">README §3</a> gets settled — Oregon's contractor definition (ORS 701.005(5)(a)) covers a person who, <em>for compensation</em>, "arranges" construction work, which is broader than Washington's. That question is answered before this becomes a business.</p>
+</div></section>
+
+<footer><div class="w">
+  <div><strong>One Pro Portland</strong> — referral test. Portland &amp; Vancouver metro.</div>
+  <div>Referral service · we are not a contractor · <a href="contractors.html">For contractors</a></div>
+</div></footer>
+
+<script>
+function val(id){var e=document.getElementById(id);return e?e.value.trim():''}
+function body(){
+  return "Referral request\n\n"
+    + "Service: " + val('svc') + "\n"
+    + "ZIP: " + val('zip') + "\n"
+    + "Name: " + val('nm') + "\n"
+    + "Contact: " + val('ct') + "\n"
+    + "How soon: " + val('ur') + "\n\n"
+    + "The job:\n" + val('ds') + "\n\n"
+    + "(Sent from the One Pro Portland test page.)";
+}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]})}
+function sendReq(ev){
+  ev.preventDefault();
+  var out=document.getElementById('out');
+  if(!val('ds')||!val('ct')){
+    out.className='out show';
+    out.innerHTML='<b>Almost.</b> Add a one-line description of the job and a way to reach you, then send again.';
+    return false;
+  }
+  var href='mailto:hello@example.com?subject=' + encodeURIComponent('Referral request — ' + val('svc') + ' (' + val('zip') + ')') + '&body=' + encodeURIComponent(body());
+  out.className='out show';
+  out.innerHTML='<b>Opening your email client…</b> If nothing happens, <a href="' + esc(href) + '">click here</a> or use “Copy the request instead”. Nothing is stored on a server.';
+  window.location.href=href;
+  return false;
+}
+function copyReq(){
+  var t=body(), out=document.getElementById('out');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){out.className='out show';out.innerHTML='<b>Copied.</b> Paste it into an email to hello@example.com.'});
+  }else{
+    out.className='out show';out.innerHTML='<b>Copy manually:</b><br><br>' + esc(t).replace(/\n/g,'<br>');
+  }
+}
+</script>
+</body>
+</html>
